@@ -59,12 +59,14 @@ export const deleteNotificationAction = async (id: number) => {
 export const addPersonAction = async (name: string, subGrade: string, phone: string, img: string, role: string) => {
   try {
     if (role === "TEACHER") {
+      const email = `${name.replace(/\s+/g, '').toLowerCase()}_${Date.now()}@example.com`;
       await prisma.teacher.create({ 
-        data: { name, subject: subGrade, phone, img: img || null } 
+        data: { name, subject: subGrade, phone, img: img || null, email } 
       });
     } else {
+      const roll = `R${Date.now()}`;
       await prisma.student.create({ 
-        data: { name, grade: subGrade, phone, img: img || null } 
+        data: { name, grade: subGrade, phone, img: img || null, roll } 
       });
     }
     revalidatePath("/");
