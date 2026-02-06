@@ -1,0 +1,43 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Teacher {
+  id      Int     @id @default(autoincrement())
+  name    String
+  subject String
+  phone   String?  // Naya field add kiya
+  email   String  @unique
+  img     String?
+}
+
+model Student {
+  id      Int     @id @default(autoincrement())
+  name    String
+  grade   String
+  phone   String?  // Naya field add kiya
+  roll    String  @unique
+  img     String?
+}
+
+model Event {
+  id    Int     @id @default(autoincrement())
+  title String
+  date  String
+  desc  String
+  img   String?
+}
+
+// Ye model add karne se aapka Error fix ho jayega
+model Notification {
+  id    Int     @id @default(autoincrement())
+  text  String
+  date  DateTime @default(now())
+}
